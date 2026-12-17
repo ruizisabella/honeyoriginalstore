@@ -150,7 +150,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from
 import { getFirestore, collection as fsCollection, doc as fsDoc, onSnapshot as fsOnSnapshot, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ===== CONEXIÓN CON FIREBASE: pega aquí tus datos (paso 3 de la guía) ===== */
-const firebaseConfig = {
+const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBDzpWfLueDTjdbmn0xClMykTzFSU2VNQU",
   authDomain: "honeyoriginalstore.firebaseapp.com",
   projectId: "honeyoriginalstore",
@@ -162,7 +162,8 @@ const firebaseConfig = {
 /* ===== EDITA AQUÍ ===== */
 const TIENDA = {
   nombre: "Honey Original Store",
-  eslogan: "Lo original no se copia, se reconoce"
+  whatsapp: "573504188130",
+  horario: "Escríbenos y te respondemos lo antes posible"
 };
 const PRODUCTOS = [
   {nombre:"Gorra Honey Negra", categoria:"Gorras", precio:45000, desc:"Visera curva, logo bordado en amarillo.", tallas:["Ajustable"]},
