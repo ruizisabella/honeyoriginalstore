@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Honey Original Store</title>
-<meta name="claude:search" content="Catálogo de Honey Original Store, tienda de ropa urbana con gorras, camisetas y shorts de jean. Fondo negro con amarillo, buscador, filtros por categoría y botón para pedir cada producto por WhatsApp. Estilo streetwear.">
+<meta name="claude:search" content="Catálogo de Honey Original Store, tienda de ropa urbana con gorras, camisetas y shorts de jean. Fondo negro con amarillo, buscador, filtros por categoría y carrito para enviar el pedido completo por WhatsApp. Estilo streetwear.">
 <style>
 /* Plan: tienda urbana negro y amarillo, una sola paleta oscura; tarjetas con borde amarillo al pasar el cursor. */
 :root{--bg:#0b0b0b;--card:#161616;--ink:#f5f2e8;--muted:#a39f90;--line:#2a2a2a;--accent:#ffc400;--accent-ink:#0b0b0b;
@@ -29,6 +29,13 @@ header{background:var(--accent);color:var(--accent-ink);border-bottom:6px solid 
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
 .bar-in{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .bar input{width:100%;padding:11px 14px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.bar-top{display:flex;gap:10px}
+.bar-top input{flex:1;min-width:0}
+.carrito-btn{flex:none;display:flex;align-items:center;gap:8px;font:inherit;font-weight:700;padding:0 14px;border:none;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.carrito-btn:hover{filter:brightness(1.1)}
+.carrito-btn svg{width:22px;height:22px;flex:none}
+.carrito-btn .num{min-width:24px;padding:1px 7px;border-radius:99px;background:#000;color:var(--accent);font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.carrito-btn .txt{display:none}}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{font-family:var(--display);letter-spacing:.04em;text-transform:uppercase;font-size:15px;padding:7px 16px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -49,14 +56,19 @@ header{background:var(--accent);color:var(--accent-ink);border-bottom:6px solid 
   </div>
 </header>
 <div class="bar"><div class="bar-in">
-  <input id="buscar" type="search" placeholder="Buscar producto" aria-label="Buscar producto">
+  <div class="bar-top">
+    <input id="buscar" type="search" placeholder="Buscar producto" aria-label="Buscar producto">
+    <button class="carrito-btn" id="carrito-btn" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>
+      <span class="txt">Carrito</span><span class="num" id="carrito-num">0</span>
+    </button>
+  </div>
   <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
 </div></div>
 
 <style>
 main{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
 .count{color:var(--muted);font-size:14px;margin:0 0 14px}
-.sample{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .card{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:border-color .15s}
 .card:hover{border-color:var(--accent)}
@@ -70,10 +82,10 @@ main{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
 .tallas{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start;margin-top:2px}
 .tallas button{font:inherit;font-size:13px;min-width:38px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
 .tallas button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
-.aviso{font-size:12px;color:var(--accent);min-height:18px;margin:0}
+.info .aviso{font-size:12px;color:var(--accent);min-height:18px;margin:0}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
 .price{font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.btn{text-decoration:none;font-size:14px;font-weight:700;padding:9px 16px;border-radius:9px;background:var(--accent);color:var(--accent-ink);white-space:nowrap}
+.btn{font:inherit;border:none;cursor:pointer;text-decoration:none;text-align:center;font-size:14px;font-weight:700;padding:9px 16px;border-radius:9px;background:var(--accent);color:var(--accent-ink);white-space:nowrap}
 .btn:hover{filter:brightness(1.1)}
 .agotado .thumb{filter:grayscale(1);opacity:.5}
 .agotado .btn{background:var(--line);color:var(--muted);pointer-events:none}
@@ -89,7 +101,7 @@ main{padding:16px 10px 40px}
 .tallas button{min-width:32px;padding:3px 7px;font-size:12px}
 .row{flex-direction:column;align-items:stretch;gap:8px}
 .price{font-size:21px}
-.btn{text-align:center;padding:9px 10px}
+.btn{padding:9px 10px}
 }
 footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;color:var(--muted);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .admin-link{font:inherit;font-size:12px;background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
@@ -112,14 +124,53 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .dlg .msg{margin:0;min-height:18px;font-size:13px;color:#ff8a80}
 .prev{display:flex;align-items:center;gap:10px}
 .prev img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.panel{margin:0 0 0 auto;width:min(440px,100%);max-width:none;height:100vh;height:100dvh;max-height:none;border:none;border-left:2px solid var(--accent);border-radius:0}
+.panel[open]{display:flex;flex-direction:column}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.panel-top h3{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.03em;text-transform:uppercase;margin:0}
+.lineas{list-style:none;margin:0;padding:0 18px;flex:1;overflow-y:auto;overscroll-behavior:contain}
+.linea{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.linea .mini{grid-row:1/3;width:64px;height:64px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#2a2410,#111)}
+.mini img{width:100%;height:100%;object-fit:cover}
+.mini svg{width:50%;fill:var(--accent)}
+.linea .nom{font-weight:700;overflow-wrap:anywhere;line-height:1.3}
+.linea .det{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.linea .sub{font-weight:700;font-variant-numeric:tabular-nums}
+.linea .ctrl{grid-column:2/4;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cant{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px}
+.cant button{font:inherit;font-size:18px;line-height:1;width:38px;height:36px;border:none;background:none;color:var(--ink);cursor:pointer}
+.cant button:disabled{color:var(--muted);opacity:.5;cursor:default}
+.cant span{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.enlace{font:inherit;font-size:13px;background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:8px 0}
+.enlace:hover{color:var(--ink)}
+.linea.no .mini{filter:grayscale(1);opacity:.5}
+.linea.no .estado{color:#ff8a80}
+.carro-vacio{flex:1;margin:0;padding:48px 24px;text-align:center;color:var(--muted)}
+.panel-pie{padding:14px 18px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.total{display:flex;align-items:baseline;justify-content:space-between;font-weight:700}
+.total b{font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.panel-pie .btn{font-size:16px;padding:13px 16px}
+.panel-pie .enlace{align-self:center;padding:4px}
+.panel [hidden]{display:none}
 
 </style>
 <main>
-  <p class="count"><span id="count" aria-live="polite"></span><span class="sample">Productos y precios de ejemplo</span></p>
+  <p class="count"><span id="count" aria-live="polite"></span></p>
   <div class="grid" id="grid"></div>
   <p class="vacio" id="vacio" hidden>No hay productos con esa búsqueda. Prueba con otra palabra o categoría.</p>
 </main>
 <footer><span id="pie"></span><button class="admin-link" id="admin-btn" type="button">Admin</button></footer>
+
+<dialog id="dlg-carrito" class="panel" aria-labelledby="c-titulo">
+  <div class="panel-top"><h3 id="c-titulo">Tu carrito</h3><button class="b2" type="button" id="c-cerrar">Cerrar</button></div>
+  <p class="carro-vacio" id="c-vacio">Tu carrito está vacío. Elige una talla y pulsa Agregar en los productos que quieras.</p>
+  <ul class="lineas" id="c-lineas"></ul>
+  <div class="panel-pie" id="c-pie">
+    <div class="total" aria-live="polite"><span id="c-cuenta"></span><b id="c-total"></b></div>
+    <a class="btn" id="c-pedir" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    <button class="enlace" type="button" id="c-vaciar">Vaciar carrito</button>
+  </div>
+</dialog>
 
 <dialog id="dlg-login"><form class="dlg" id="f-login" autocomplete="off">
   <h3>Ingreso admin</h3>
@@ -163,7 +214,7 @@ const FIREBASE_CONFIG = {
 const TIENDA = {
   nombre: "Honey Original Store",
   whatsapp: "573504188130",
-  horario: "Escríbenos y te respondemos lo antes posible"
+  horario: "Lo original no se copia, se reconoce"
 };
 const PRODUCTOS = [
   {nombre:"Gorra Honey Negra", categoria:"Gorras", precio:45000, desc:"Visera curva, logo bordado en amarillo.", tallas:["Ajustable"]},
@@ -219,7 +270,7 @@ function pintar(){
     card.innerHTML =
       '<div class="thumb">' + (ICONOS[p.categoria] || ICONOS["Camisetas"]) + '</div>' +
       '<div class="info"><span class="cat"></span><h2></h2><p></p><div class="tallas" role="group" aria-label="Talla"></div><p class="aviso" aria-live="polite"></p>' +
-      '<div class="row"><span class="price"></span><a class="btn" target="_blank" rel="noopener"></a></div></div>';
+      '<div class="row"><span class="price"></span><button class="btn" type="button"></button></div></div>';
     const thumb = card.querySelector(".thumb");
     if (p.imagen && String(p.imagen).startsWith("data:image/")) {
       const im = document.createElement("img");
@@ -236,30 +287,143 @@ function pintar(){
     card.querySelector(".cat").textContent = p.categoria;
     card.querySelector("h2").textContent = p.nombre;
     card.querySelector("p").textContent = p.desc || "";
-    let talla = (p.tallas || []).length === 1 ? p.tallas[0] : "";
+    let reloj = 0, talla = (p.tallas || []).length === 1 ? p.tallas[0] : "";
     const cont = card.querySelector(".tallas"), aviso = card.querySelector(".aviso");
     (p.tallas || []).forEach(t => {
       const s = document.createElement("button");
       s.type = "button"; s.textContent = t; s.setAttribute("aria-pressed", t === talla);
       s.onclick = () => {
-        talla = t; aviso.textContent = "";
+        talla = t; aviso.textContent = ""; clearTimeout(reloj);
         cont.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === s));
       };
       cont.appendChild(s);
     });
     card.querySelector(".price").textContent = cop(p.precio);
     const b = card.querySelector(".btn");
-    b.textContent = p.agotado ? "Agotado" : "Pedir";
-    b.href = "#";
-    b.onclick = e => {
-      if (!talla && (p.tallas || []).length) { e.preventDefault(); aviso.textContent = "Elige una talla para pedir"; return; }
-      b.href = wa("Hola, quiero pedir:\n" + p.nombre + "\nCategoría: " + p.categoria + (talla ? "\nTalla: " + talla : "") + "\nPrecio: " + cop(p.precio));
+    b.textContent = p.agotado ? "Agotado" : "Agregar";
+    b.disabled = !!p.agotado;
+    b.setAttribute("aria-label", b.textContent + " " + p.nombre);
+    b.onclick = () => {
+      if (!talla && (p.tallas || []).length) { aviso.textContent = "Elige una talla"; return; }
+      agregar(p, talla);
+      aviso.textContent = "Agregado al carrito";
+      clearTimeout(reloj);
+      reloj = setTimeout(() => { aviso.textContent = ""; }, 2500);
     };
     $("grid").appendChild(card);
   });
   $("count").textContent = res.length + (res.length === 1 ? " producto" : " productos");
   $("vacio").hidden = res.length > 0;
 }
+
+/* ---------- carrito (se guarda en el navegador de cada cliente) ---------- */
+const CARRITO_KEY = "honey-carrito", MAX_CANT = 99;
+let carrito = leerCarrito(), datosListos = false;
+
+function leerCarrito(){
+  try {
+    const c = JSON.parse(localStorage.getItem(CARRITO_KEY));
+    return Array.isArray(c) ? c.filter(x => x && x.nombre && x.cant > 0) : [];
+  } catch (e) { return []; }
+}
+function guardarCarrito(){
+  try { localStorage.setItem(CARRITO_KEY, JSON.stringify(carrito)); } catch (e) {}
+}
+const claveLinea = x => (x.id || x.nombre) + "|" + x.talla;
+const enCatalogo = x => x.id ? lista.find(p => p.id === x.id) : lista.find(p => p.nombre === x.nombre);
+
+function agregar(p, talla){
+  const nueva = { id: p.id, nombre: p.nombre, categoria: p.categoria, desc: p.desc || "", precio: p.precio, talla, cant: 1 };
+  const ya = carrito.find(x => claveLinea(x) === claveLinea(nueva));
+  if (ya) ya.cant = Math.min(MAX_CANT, ya.cant + 1); else carrito.push(nueva);
+  guardarCarrito(); pintarCarrito();
+}
+
+/* Cuando llega el catálogo real, actualiza precios y une líneas repetidas. */
+function sincronizarCarrito(){
+  datosListos = true;
+  const unidas = [];
+  carrito.forEach(x => {
+    const p = enCatalogo(x);
+    if (p) Object.assign(x, { id: p.id, nombre: p.nombre, categoria: p.categoria, desc: p.desc || "", precio: p.precio });
+    const ya = unidas.find(y => claveLinea(y) === claveLinea(x));
+    if (ya) ya.cant = Math.min(MAX_CANT, ya.cant + x.cant); else unidas.push(x);
+  });
+  carrito = unidas;
+  guardarCarrito(); pintarCarrito();
+}
+function disponible(x){
+  if (!datosListos) return true;
+  const p = enCatalogo(x), tallas = p ? p.tallas || [] : [];
+  return !!p && !p.agotado && (tallas.length ? tallas.includes(x.talla) : !x.talla);
+}
+
+const prendas = n => n + (n === 1 ? " prenda" : " prendas");
+function mensajePedido(items, cuenta, total){
+  return "Hola, quiero hacer este pedido:\n\n" +
+    items.map((x, i) => (i + 1) + ". " + x.nombre + (x.desc ? " (" + x.desc + ")" : "") +
+      "\nCategoría: " + x.categoria + (x.talla ? "\nTalla: " + x.talla : "") +
+      "\nCantidad: " + x.cant + " x " + cop(x.precio) + " = " + cop(x.cant * x.precio)).join("\n\n") +
+    "\n\n*Total (" + prendas(cuenta) + "): " + cop(total) + "*";
+}
+
+function pintarCarrito(){
+  const validas = carrito.filter(disponible);
+  const cuenta = validas.reduce((n, x) => n + x.cant, 0);
+  const total = validas.reduce((n, x) => n + x.cant * x.precio, 0);
+  $("carrito-num").textContent = cuenta;
+  $("carrito-btn").setAttribute("aria-label", "Ver carrito, " + prendas(cuenta));
+  $("c-vacio").hidden = carrito.length > 0;
+  $("c-lineas").hidden = $("c-pie").hidden = carrito.length === 0;
+  $("c-cuenta").textContent = "Total (" + prendas(cuenta) + ")";
+  $("c-total").textContent = cop(total);
+  $("c-pedir").hidden = validas.length === 0;
+  $("c-pedir").href = wa(mensajePedido(validas, cuenta, total));
+
+  const foco = document.activeElement && document.activeElement.dataset.foco;
+  $("c-lineas").innerHTML = "";
+  carrito.forEach(x => {
+    const ok = disponible(x), p = enCatalogo(x), li = document.createElement("li");
+    li.className = "linea" + (ok ? "" : " no");
+    li.innerHTML = '<div class="mini"></div><div class="nom"><span></span><span class="det desc"></span><span class="det estado"></span></div><span class="sub"></span><div class="ctrl"></div>';
+    const mini = li.querySelector(".mini");
+    if (p && String(p.imagen || "").startsWith("data:image/")) {
+      const im = document.createElement("img"); im.alt = ""; im.src = p.imagen; mini.appendChild(im);
+    } else mini.innerHTML = ICONOS[x.categoria] || ICONOS["Camisetas"];
+    li.querySelector(".nom span").textContent = x.nombre;
+    li.querySelector(".desc").textContent = x.desc || "";
+    li.querySelector(".estado").textContent = (x.talla ? "Talla " + x.talla + " · " : "") + (ok ? cop(x.precio) + " c/u" : "Ya no está disponible");
+    li.querySelector(".sub").textContent = ok ? cop(x.cant * x.precio) : "";
+    const boton = (txt, etiqueta, clase, alPulsar) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = txt; b.className = clase;
+      b.setAttribute("aria-label", etiqueta + " " + x.nombre + (x.talla ? ", talla " + x.talla : ""));
+      b.dataset.foco = etiqueta + claveLinea(x);
+      b.onclick = () => { alPulsar(); guardarCarrito(); pintarCarrito(); };
+      return b;
+    };
+    const ctrl = li.querySelector(".ctrl"), cant = document.createElement("div");
+    if (ok) {
+      const menos = boton("−", "Quitar una unidad de", "", () => { x.cant--; });
+      const mas = boton("+", "Agregar una unidad de", "", () => { x.cant++; });
+      menos.disabled = x.cant <= 1; mas.disabled = x.cant >= MAX_CANT;
+      const n = document.createElement("span"); n.textContent = x.cant;
+      cant.className = "cant"; cant.append(menos, n, mas);
+    }
+    ctrl.append(cant, boton("Quitar", "Quitar del carrito", "enlace", () => { carrito = carrito.filter(y => y !== x); }));
+    $("c-lineas").appendChild(li);
+  });
+  if (foco) {
+    const b = [...$("c-lineas").querySelectorAll("button")].find(y => y.dataset.foco === foco && !y.disabled);
+    (b || $("c-cerrar")).focus();
+  }
+}
+
+$("carrito-btn").onclick = () => $("dlg-carrito").showModal();
+$("c-cerrar").onclick = () => $("dlg-carrito").close();
+$("dlg-carrito").onclick = e => { if (e.target === $("dlg-carrito")) $("dlg-carrito").close(); };
+$("c-vaciar").onclick = () => { carrito = []; guardarCarrito(); pintarCarrito(); $("c-cerrar").focus(); };
+window.addEventListener("storage", e => { if (e.key === CARRITO_KEY) { carrito = leerCarrito(); pintarCarrito(); } });
 
 /* ---------- barra de admin ---------- */
 function pintarAdmin(){
@@ -437,12 +601,12 @@ async function conectar(){
       if (snap.metadata.fromCache) return;
       dbMode = false; lista = BASE;
     }
-    pintarChips(); pintar(); pintarAdmin();
+    pintarChips(); pintar(); pintarAdmin(); sincronizarCarrito();
   }, () => {});
 }
 
 $("buscar").addEventListener("input", pintar);
-pintarChips(); pintar(); pintarAdmin();
+pintarChips(); pintar(); pintarAdmin(); pintarCarrito();
 conectar();
 </script>
 </body>
